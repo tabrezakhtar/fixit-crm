@@ -14,8 +14,8 @@ const jobStatusLabels: Record<RepairJobStatus, JobStatus> = {
 };
 
 export async function getRepairJobs(): Promise<RepairJobListItem[]> {
-  'use cache';
-  cacheLife('hours');
+  // 'use cache';
+  // cacheLife('hours');
 
   const jobs = await prisma.repairJob.findMany({
     orderBy: [{ dateReceived: 'desc' }, { id: 'desc' }],

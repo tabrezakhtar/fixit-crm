@@ -61,8 +61,8 @@ export async function getDashboardData() {
 }
 
 async function getDashboardDataForPeriod(todayStart: Date, tomorrowStart: Date, chartStart: Date) {
-  'use cache';
-  cacheLife('minutes');
+  // 'use cache';
+  // cacheLife('minutes');
 
   const [statusCounts, recentRows, attentionRows, scheduleRows, chartRows] = await Promise.all([
     prisma.repairJob.groupBy({ by: ['status'], _count: { _all: true } }),

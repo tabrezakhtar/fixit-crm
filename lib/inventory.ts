@@ -4,8 +4,8 @@ import type { InventoryListItem, InventoryStockStatus } from '../components/Dash
 import { prisma } from './prisma';
 
 export async function getInventoryItems(): Promise<InventoryListItem[]> {
-  'use cache';
-  cacheLife('hours');
+  // 'use cache';
+  // cacheLife('hours');
 
   const items = await prisma.inventoryItem.findMany({
     orderBy: [{ category: 'asc' }, { name: 'asc' }],

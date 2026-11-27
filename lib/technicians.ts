@@ -5,8 +5,8 @@ import { RepairJobStatus } from '../generated/prisma/client';
 import { prisma } from './prisma';
 
 export async function getTechnicians(): Promise<TechnicianListItem[]> {
-  'use cache';
-  cacheLife('hours');
+  // 'use cache';
+  // cacheLife('hours');
 
   const technicians = await prisma.technician.findMany({
     orderBy: [{ isActive: 'desc' }, { lastName: 'asc' }, { firstName: 'asc' }],
