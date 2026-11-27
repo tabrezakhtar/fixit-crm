@@ -70,6 +70,8 @@ function appointmentDate(time: string, daysFromToday = 0): Date {
 }
 
 async function seed() {
+  console.info(`[${new Date().toLocaleString()}] Starting database seed...`);
+
   const technicianAvailability = new Map(
     technicianRoster.map((technician) => [
       `${technician.firstName} ${technician.lastName}`,
@@ -214,8 +216,8 @@ async function seed() {
     });
   });
 
-  process.stdout.write(
-    `Seeded ${customers.length} customers, ${technicianNames.length} technicians, ${repairJobs.length} repair jobs, ${quotes.length} quotes, ${invoices.length} invoices, ${inventoryItems.length} inventory items, and ${todaySchedule.length} appointments.\n`
+  console.info(
+    `[${new Date().toLocaleString()}] Seeded ${customers.length} customers, ${technicianNames.length} technicians, ${repairJobs.length} repair jobs, ${quotes.length} quotes, ${invoices.length} invoices, ${inventoryItems.length} inventory items, and ${todaySchedule.length} appointments.`
   );
 }
 
