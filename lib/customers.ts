@@ -22,8 +22,8 @@ const customerSelect = {
 } as const;
 
 export async function getCustomers() {
-  'use cache';
-  cacheLife('hours');
+  // 'use cache';
+  // cacheLife('hours');
 
   return prisma.customer.findMany({
     select: customerSelect,
