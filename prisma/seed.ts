@@ -214,6 +214,9 @@ async function seed() {
         status: appointmentStatuses[appointment.status],
       })),
     });
+  }, {
+    maxWait: 10_000,
+    timeout: 60_000,
   });
 
   console.info(
@@ -221,13 +224,25 @@ async function seed() {
   );
 }
 
-seed()
-  .catch((error: unknown) => {
+async function main() {
+  try {
+    await prisma.$connect();
+    await seed();
+  } catch (error: unknown) {
     process.stderr.write(
       `Database seed failed: ${error instanceof Error ? (error.stack ?? error.message) : String(error)}\n`
     );
     process.exitCode = 1;
-  })
-  .finally(async () => {
-    await prisma.$disconnect();
-  });
+  } finally {
+    try {
+      await prisma.$disconnect();
+    } catch (error: unknown) {
+      process.stderr.write(
+        `Database disconnect failed: ${error instanceof Error ? (error.stack ?? error.message) : String(error)}\n`
+      );
+      process.exitCode = 1;
+    }
+  }
+}
+
+void main();
