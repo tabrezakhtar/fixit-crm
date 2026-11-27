@@ -81,8 +81,8 @@ export const customers = [
   {
     id: BigInt(5),
     firstName: 'Grace',
-    lastName: 'LinTest',
-    email: 'grace.lin@example.com',
+    lastName: 'Lin',
+    email: 'grace.linTest@example.com',
     phone: '07700 900105',
     company: 'Lin Creative',
     addressLine1: '3 Riverside Walk',
