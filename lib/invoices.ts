@@ -30,9 +30,6 @@ export async function getInvoicesAndPayments(): Promise<{
   invoices: InvoiceListItem[];
   payments: PaymentListItem[];
 }> {
-  // 'use cache';
-  // cacheLife('hours');
-
   const records = await prisma.invoice.findMany({
     orderBy: [{ issuedAt: 'desc' }, { id: 'desc' }],
     include: {

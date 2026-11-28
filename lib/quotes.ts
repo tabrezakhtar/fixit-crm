@@ -22,9 +22,6 @@ function formatDate(value: Date): string {
 }
 
 export async function getQuotes(): Promise<QuoteListItem[]> {
-  // 'use cache';
-  // cacheLife('hours');
-
   const quotes = await prisma.quote.findMany({
     orderBy: [{ issuedAt: 'desc' }, { id: 'desc' }],
     include: {

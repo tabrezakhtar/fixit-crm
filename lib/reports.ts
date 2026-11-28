@@ -67,9 +67,6 @@ function formatDate(value: Date): string {
 }
 
 export async function getReports(): Promise<ReportData[]> {
-  // 'use cache';
-  // cacheLife('minutes');
-
   const [repairStatuses, invoices, payments, inventoryItems, technicians] = await Promise.all([
     prisma.repairJob.groupBy({ by: ['status'], _count: { _all: true } }),
     prisma.invoice.findMany({

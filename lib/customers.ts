@@ -22,9 +22,6 @@ const customerSelect = {
 } as const;
 
 export async function getCustomers() {
-  // 'use cache';
-  // cacheLife('hours');
-
   return prisma.customer.findMany({
     select: customerSelect,
     orderBy: { createdAt: 'desc' },
