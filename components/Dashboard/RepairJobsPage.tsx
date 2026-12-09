@@ -12,6 +12,7 @@ import {
   Table,
   Text,
   TextInput,
+  Tooltip,
 } from '@mantine/core';
 import { dashboardStatusCards, type JobStatus, type RepairJobListItem } from './data';
 import { NewRepairJobForm } from './NewRepairJobForm';
@@ -112,7 +113,7 @@ export function RepairJobsPage({ jobs }: { jobs: RepairJobListItem[] }) {
 
         <div className={classes.scrollContainer}>
           <Table
-            className={classes.repairTable}
+            className={`${classes.repairTable} ${classes.repairJobsTable}`}
             horizontalSpacing="md"
             verticalSpacing="sm"
             highlightOnHover
@@ -157,9 +158,11 @@ export function RepairJobsPage({ jobs }: { jobs: RepairJobListItem[] }) {
                     </td>
                     <td className={classes.cell}>{job.equipment}</td>
                     <td className={classes.cell}>
-                      <Text size="sm" lineClamp={2}>
-                        {job.issue}
-                      </Text>
+                      <Tooltip label={job.issue} multiline w={320} openDelay={300}>
+                        <Text size="sm" lineClamp={2} maw={200} aria-label={job.issue}>
+                          {job.issue}
+                        </Text>
+                      </Tooltip>
                     </td>
                     <td className={classes.cell}>
                       <StatusBadge status={job.status} />

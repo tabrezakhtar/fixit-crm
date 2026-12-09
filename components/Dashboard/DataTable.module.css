@@ -13,6 +13,11 @@
   border-spacing: 0;
 }
 
+.repairJobsTable th:nth-child(5),
+.repairJobsTable td:nth-child(5) {
+  min-width: 170px;
+}
+
 .repairTable tbody tr[role='button'] {
   cursor: pointer;
 }
