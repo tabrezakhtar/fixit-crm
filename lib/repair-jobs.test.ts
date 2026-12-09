@@ -36,6 +36,8 @@ describe('getRepairJobs', () => {
       {
         reference: 'JOB-12',
         customer: 'Alex Smith',
+        customerFirstName: 'Alex',
+        customerLastName: 'Smith',
         customerEmail: 'alex@example.com',
         customerPhone: '020 1234 5678',
         equipment: 'Pixel 9',

@@ -88,6 +88,8 @@ export interface RepairJob {
 }
 
 export interface RepairJobListItem extends RepairJob {
+  customerFirstName: string;
+  customerLastName: string;
   customerEmail: string;
   customerPhone: string;
   estimatedCost: number;

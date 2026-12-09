@@ -7,6 +7,8 @@ const jobs: RepairJobListItem[] = [
   {
     reference: 'JOB-3001',
     customer: 'Alex Smith',
+    customerFirstName: 'Alex',
+    customerLastName: 'Smith',
     customerEmail: 'alex@example.com',
     customerPhone: '020 1234 5678',
     equipment: 'ThinkPad X1',
@@ -21,6 +23,8 @@ const jobs: RepairJobListItem[] = [
   {
     reference: 'JOB-3002',
     customer: 'Sam Jones',
+    customerFirstName: 'Sam',
+    customerLastName: 'Jones',
     customerEmail: 'sam@example.com',
     customerPhone: '020 2345 6789',
     equipment: 'Pixel 9',
@@ -61,7 +65,8 @@ describe('RepairJobsPage', () => {
     await user.click(screen.getByRole('button', { name: 'Edit repair job JOB-3001' }));
 
     expect(screen.getByRole('heading', { name: 'Edit Repair Job JOB-3001' })).toBeInTheDocument();
-    expect(screen.getByRole('textbox', { name: 'Customer Name' })).toHaveValue('Alex Smith');
+    expect(screen.getByRole('textbox', { name: 'First Name' })).toHaveValue('Alex');
+    expect(screen.getByRole('textbox', { name: 'Last Name' })).toHaveValue('Smith');
     expect(screen.getByRole('button', { name: 'Edit Repair Job' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Archive' })).toBeInTheDocument();
     expect(screen.queryByRole('checkbox', { name: 'Archived' })).not.toBeInTheDocument();

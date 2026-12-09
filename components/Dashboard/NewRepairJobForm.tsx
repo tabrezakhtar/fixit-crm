@@ -26,7 +26,8 @@ interface NewRepairJobFormProps {
 }
 
 interface RepairJobFormValues {
-  customerName: string;
+  customerFirstName: string;
+  customerLastName: string;
   customerEmail: string;
   phoneNumber: string;
   equipmentType: string;
@@ -54,7 +55,8 @@ export function NewRepairJobForm({ onClose, job, onUpdated }: NewRepairJobFormPr
   const [confirmArchiveOpen, setConfirmArchiveOpen] = useState(false);
   const form = useForm<RepairJobFormValues>({
     initialValues: {
-      customerName: job?.customer ?? '',
+      customerFirstName: job?.customerFirstName ?? '',
+      customerLastName: job?.customerLastName ?? '',
       customerEmail: job?.customerEmail ?? '',
       phoneNumber: job?.customerPhone ?? '',
       equipmentType: job?.equipment ?? '',
@@ -63,7 +65,8 @@ export function NewRepairJobForm({ onClose, job, onUpdated }: NewRepairJobFormPr
       priority: job?.priority ?? '',
     },
     validate: {
-      customerName: isNotEmpty('Customer name is required'),
+      customerFirstName: isNotEmpty('First name is required'),
+      customerLastName: isNotEmpty('Last name is required'),
       customerEmail: (value) => {
         const email = value.trim();
         return !email ? 'Customer email is required' : isEmail('Invalid email address')(email);
@@ -103,7 +106,9 @@ export function NewRepairJobForm({ onClose, job, onUpdated }: NewRepairJobFormPr
       if (job) {
         onUpdated?.({
           ...job,
-          customer: values.customerName.trim(),
+          customer: `${values.customerFirstName.trim()} ${values.customerLastName.trim()}`,
+          customerFirstName: values.customerFirstName.trim(),
+          customerLastName: values.customerLastName.trim(),
           customerEmail: values.customerEmail.trim(),
           customerPhone: values.phoneNumber.trim(),
           equipment: values.equipmentType.trim(),
@@ -168,11 +173,18 @@ export function NewRepairJobForm({ onClose, job, onUpdated }: NewRepairJobFormPr
             </Alert>
           )}
 
-          <TextInput
-            label="Customer Name"
-            placeholder="Enter customer name"
-            {...form.getInputProps('customerName')}
-          />
+          <Group grow align="flex-start">
+            <TextInput
+              label="First Name"
+              placeholder="Enter first name"
+              {...form.getInputProps('customerFirstName')}
+            />
+            <TextInput
+              label="Last Name"
+              placeholder="Enter last name"
+              {...form.getInputProps('customerLastName')}
+            />
+          </Group>
 
           <TextInput
             label="Email"

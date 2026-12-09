@@ -22,7 +22,8 @@ const jobPriorityLabels: Record<RepairJobPriority, JobPriority> = {
 };
 
 export interface NewRepairJobInput {
-  customerName: string;
+  customerFirstName: string;
+  customerLastName: string;
   customerEmail: string;
   phoneNumber: string;
   equipmentType: string;
@@ -41,11 +42,10 @@ export async function createRepairJob(input: NewRepairJobInput): Promise<string>
 
     let customerId = existingCustomer?.id;
     if (customerId === undefined) {
-      const [firstName, ...lastNameParts] = input.customerName.trim().split(/\s+/);
       const customer = await transaction.customer.create({
         data: {
-          firstName,
-          lastName: lastNameParts.join(' '),
+          firstName: input.customerFirstName.trim(),
+          lastName: input.customerLastName.trim(),
           email,
           phone: input.phoneNumber.trim(),
         },
@@ -85,12 +85,11 @@ export async function updateRepairJob(
       return null;
     }
 
-    const [firstName, ...lastNameParts] = input.customerName.trim().split(/\s+/);
     await transaction.customer.update({
       where: { id: job.customerId },
       data: {
-        firstName,
-        lastName: lastNameParts.join(' '),
+        firstName: input.customerFirstName.trim(),
+        lastName: input.customerLastName.trim(),
         email: input.customerEmail.trim().toLowerCase(),
         phone: input.phoneNumber.trim(),
         updatedAt: new Date(),
@@ -131,6 +130,8 @@ export async function getRepairJobs(): Promise<RepairJobListItem[]> {
   return jobs.map((job) => ({
     reference: job.reference,
     customer: `${job.customer.firstName} ${job.customer.lastName}`,
+    customerFirstName: job.customer.firstName,
+    customerLastName: job.customer.lastName,
     customerEmail: job.customer.email,
     customerPhone: job.customer.phone ?? '',
     equipment: job.equipment,

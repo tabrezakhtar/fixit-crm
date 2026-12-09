@@ -14,7 +14,10 @@ export function parseRepairJobInput(value: unknown): NewRepairJobInput | string 
   }
 
   const body = value as Record<string, unknown>;
-  const customerName = typeof body.customerName === 'string' ? body.customerName.trim() : '';
+  const customerFirstName =
+    typeof body.customerFirstName === 'string' ? body.customerFirstName.trim() : '';
+  const customerLastName =
+    typeof body.customerLastName === 'string' ? body.customerLastName.trim() : '';
   const customerEmail =
     typeof body.customerEmail === 'string' ? body.customerEmail.trim().toLowerCase() : '';
   const phoneNumber = typeof body.phoneNumber === 'string' ? body.phoneNumber.trim() : '';
@@ -22,15 +25,12 @@ export function parseRepairJobInput(value: unknown): NewRepairJobInput | string 
   const issueDescription =
     typeof body.issueDescription === 'string' ? body.issueDescription.trim() : '';
   const estimatedCost = body.estimatedCost;
-  const nameParts = customerName.split(/\s+/);
 
-  if (
-    !customerName ||
-    customerName.length > 200 ||
-    nameParts[0].length > 100 ||
-    nameParts.slice(1).join(' ').length > 100
-  ) {
-    return 'Enter a valid customer name.';
+  if (!customerFirstName || customerFirstName.length > 100) {
+    return 'Enter a valid customer first name.';
+  }
+  if (!customerLastName || customerLastName.length > 100) {
+    return 'Enter a valid customer last name.';
   }
   if (customerEmail.length > 255 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail)) {
     return 'Enter a valid customer email.';
@@ -58,7 +58,8 @@ export function parseRepairJobInput(value: unknown): NewRepairJobInput | string 
   }
 
   return {
-    customerName,
+    customerFirstName,
+    customerLastName,
     customerEmail,
     phoneNumber,
     equipmentType,

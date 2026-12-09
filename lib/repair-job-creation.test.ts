@@ -46,7 +46,8 @@ describe('createRepairJob', () => {
 
       await expect(
         updateRepairJob('RJ-AB1234', {
-          customerName: 'Alex Jones',
+          customerFirstName: 'Alex',
+          customerLastName: 'Jones',
           customerEmail: 'alex@example.com',
           phoneNumber: '020 1234 5678',
           equipmentType: 'Laptop',
@@ -83,7 +84,8 @@ describe('createRepairJob', () => {
 
       await expect(
         updateRepairJob('RJ-MISSING', {
-          customerName: 'Alex Jones',
+          customerFirstName: 'Alex',
+          customerLastName: 'Jones',
           customerEmail: 'alex@example.com',
           phoneNumber: '020 1234 5678',
           equipmentType: 'Laptop',
@@ -122,7 +124,8 @@ describe('createRepairJob', () => {
 
     await expect(
       createRepairJob({
-        customerName: 'Alex Smith',
+        customerFirstName: 'Alex',
+        customerLastName: 'Smith',
         customerEmail: 'Alex@Example.com',
         phoneNumber: '020 1234 5678',
         equipmentType: 'Laptop',
@@ -166,7 +169,8 @@ describe('createRepairJob', () => {
       .mockResolvedValue({ reference: 'RJ-CD5678' } as never);
 
     await createRepairJob({
-      customerName: 'Alex Smith',
+      customerFirstName: 'Alex',
+      customerLastName: 'Smith',
       customerEmail: 'alex@example.com',
       phoneNumber: '020 1234 5678',
       equipmentType: 'Laptop',

@@ -39,7 +39,7 @@ describe('POST /api/repair-jobs', () => {
       new Request('http://localhost/api/repair-jobs', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ customerName: 'Alex Smith' }),
+        body: JSON.stringify({ customerFirstName: 'Alex' }),
       })
     );
 
@@ -56,7 +56,8 @@ describe('POST /api/repair-jobs', () => {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          customerName: 'Alex Smith',
+          customerFirstName: 'Alex',
+          customerLastName: 'Smith',
           customerEmail: 'alex@example.com',
           phoneNumber: '020 1234 5678',
           equipmentType: 'Laptop',

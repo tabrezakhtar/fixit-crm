@@ -54,7 +54,8 @@ describe('PATCH /api/repair-jobs/[reference]', () => {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          customerName: 'Alex Smith',
+          customerFirstName: 'Alex',
+          customerLastName: 'Smith',
           customerEmail: 'alex@example.com',
           phoneNumber: '020 1234 5678',
           equipmentType: 'Laptop',
