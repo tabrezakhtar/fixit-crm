@@ -23,3 +23,15 @@
   background-color: var(--mantine-color-blue-7);
   color: white;
 }
+
+.navLinkCompact {
+  justify-content: center;
+}
+
+.compactBody {
+  display: none;
+}
+
+.compactSection {
+  margin-inline-end: 0;
+}

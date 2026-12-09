@@ -35,4 +35,15 @@ describe('DashboardSidebar', () => {
       '/dashboard/reports'
     );
   });
+
+  it('shows only icons with accessible names when collapsed', () => {
+    render(<DashboardSidebar collapsed />);
+
+    expect(screen.getByRole('link', { name: 'Customers' })).toHaveAttribute(
+      'href',
+      '/dashboard/customers'
+    );
+    expect(screen.queryByText('Customers')).not.toBeInTheDocument();
+    expect(screen.queryByText('Repair Jobs')).not.toBeInTheDocument();
+  });
 });
