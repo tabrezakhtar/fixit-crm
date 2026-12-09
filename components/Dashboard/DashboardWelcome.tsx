@@ -42,9 +42,6 @@ export function DashboardWelcome({ username }: { username: string }) {
         <Button variant="default" leftSection={<IconCalendarPlus size={16} />} radius="md">
           Schedule Appointment
         </Button>
-        <Button leftSection={<IconPlus size={16} />} radius="md">
-          New Repair Job
-        </Button>
       </Group>
     </Group>
   );
