@@ -28,6 +28,7 @@
     "@mantine/dates": "^9.6.3",
     "@mantine/form": "^9.9.0",
     "@mantine/hooks": "9.6.3",
+    "@mantine/notifications": "9.6.3",
     "@mantine/schedule": "^9.6.3",
     "@next/bundle-analyzer": "^16.0.0",
     "@prisma/adapter-pg": "^7.10.0",

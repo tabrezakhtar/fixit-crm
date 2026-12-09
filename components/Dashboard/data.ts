@@ -20,6 +20,8 @@ export type JobStatus =
   | 'Ready for Collection'
   | 'Overdue';
 
+export type JobPriority = 'low' | 'medium' | 'high' | 'urgent';
+
 export interface NavItem {
   label: string;
   icon: typeof IconDashboard;
@@ -87,6 +89,10 @@ export interface RepairJob {
 
 export interface RepairJobListItem extends RepairJob {
   customerEmail: string;
+  customerPhone: string;
+  estimatedCost: number;
+  priority: JobPriority;
+  archived: boolean;
 }
 
 export type EquipmentCategory = 'Laptop' | 'Phone' | 'Other';
@@ -140,13 +146,7 @@ export interface InventoryListItem {
   stockStatus: InventoryStockStatus;
 }
 
-export type InvoiceStatusLabel =
-  | 'Draft'
-  | 'Sent'
-  | 'Partially paid'
-  | 'Paid'
-  | 'Overdue'
-  | 'Void';
+export type InvoiceStatusLabel = 'Draft' | 'Sent' | 'Partially paid' | 'Paid' | 'Overdue' | 'Void';
 
 export interface InvoiceListItem {
   reference: string;

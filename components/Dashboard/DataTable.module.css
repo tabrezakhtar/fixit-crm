@@ -13,6 +13,10 @@
   border-spacing: 0;
 }
 
+.repairTable tbody tr[role='button'] {
+  cursor: pointer;
+}
+
 .customerTable {
   min-width: 1900px;
   border: 0;
@@ -54,6 +58,20 @@
 .repairTable tbody tr:hover .cell,
 .customerTable tbody tr:hover .cell {
   background: light-dark(var(--mantine-color-blue-0), var(--mantine-color-dark-5));
+}
+
+.repairTable tbody tr.archivedRow {
+  --mantine-color-dimmed: #d4a5ad;
+}
+
+.repairTable tbody tr.archivedRow .cell {
+  background: #4a1d26;
+  color: #f6e8ea;
+  border-bottom-color: #5e2833;
+}
+
+.repairTable tbody tr.archivedRow:hover .cell {
+  background: #5c2530;
 }
 
 .repairTable tbody tr:last-child .cell,

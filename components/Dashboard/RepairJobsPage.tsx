@@ -1,9 +1,20 @@
 'use client';
 
 import { useState } from 'react';
-import { IconSearch } from '@tabler/icons-react';
-import { Card, Group, Select, SimpleGrid, Stack, Table, Text, TextInput } from '@mantine/core';
+import { IconFlag, IconSearch } from '@tabler/icons-react';
+import {
+  Card,
+  Drawer,
+  Group,
+  Select,
+  SimpleGrid,
+  Stack,
+  Table,
+  Text,
+  TextInput,
+} from '@mantine/core';
 import { dashboardStatusCards, type JobStatus, type RepairJobListItem } from './data';
+import { NewRepairJobForm } from './NewRepairJobForm';
 import { StatusBadge } from './StatusBadge';
 import classes from './DataTable.module.css';
 
@@ -17,15 +28,24 @@ const statuses: JobStatus[] = [
 ];
 
 export function RepairJobsPage({ jobs }: { jobs: RepairJobListItem[] }) {
+  const [jobRows, setJobRows] = useState(jobs);
+  const [selectedJob, setSelectedJob] = useState<RepairJobListItem | null>(null);
   const [query, setQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<string | null>(null);
   const normalizedQuery = query.trim().toLowerCase();
-  const filteredJobs = jobs.filter((job) => {
+  const filteredJobs = jobRows.filter((job) => {
     const matchesQuery = Object.values(job).some((value) =>
-      value.toLowerCase().includes(normalizedQuery)
+      String(value).toLowerCase().includes(normalizedQuery)
     );
     return matchesQuery && (!statusFilter || job.status === statusFilter);
   });
+
+  function updateJob(updatedJob: RepairJobListItem) {
+    setJobRows((currentJobs) =>
+      currentJobs.map((job) => (job.reference === updatedJob.reference ? updatedJob : job))
+    );
+    setSelectedJob(updatedJob);
+  }
 
   return (
     <Stack gap="lg">
@@ -39,13 +59,13 @@ export function RepairJobsPage({ jobs }: { jobs: RepairJobListItem[] }) {
           </Text>
         </div>
         <Text size="sm" c="dimmed">
-          {jobs.length} total jobs
+          {jobRows.length} total jobs
         </Text>
       </Group>
 
       <SimpleGrid cols={{ base: 2, sm: 3, lg: 6 }}>
         {dashboardStatusCards.map(({ label, status, color }) => {
-          const count = jobs.filter((job) => job.status === status).length;
+          const count = jobRows.filter((job) => job.status === status).length;
           return (
             <Card key={status} withBorder radius="sm" padding="md">
               <Text size="xs" c="dimmed" lineClamp={1}>
@@ -64,7 +84,7 @@ export function RepairJobsPage({ jobs }: { jobs: RepairJobListItem[] }) {
           <div>
             <Text fw={600}>All repair jobs</Text>
             <Text size="xs" c="dimmed">
-              Showing {filteredJobs.length} of {jobs.length}
+              Showing {filteredJobs.length} of {jobRows.length}
             </Text>
           </div>
           <Group w={{ base: '100%', sm: 'auto' }} grow>
@@ -106,12 +126,26 @@ export function RepairJobsPage({ jobs }: { jobs: RepairJobListItem[] }) {
                 <th className={classes.headerCell}>Status</th>
                 <th className={classes.headerCell}>Technician</th>
                 <th className={classes.headerCell}>Received</th>
+                <th className={classes.headerCell}>Archived</th>
               </tr>
             </thead>
             <tbody>
               {filteredJobs.length > 0 ? (
                 filteredJobs.map((job) => (
-                  <tr key={job.reference}>
+                  <tr
+                    key={job.reference}
+                    className={job.archived ? classes.archivedRow : undefined}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`Edit repair job ${job.reference}`}
+                    onClick={() => setSelectedJob(job)}
+                    onKeyDown={(event) => {
+                      if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        setSelectedJob(job);
+                      }
+                    }}
+                  >
                     <td className={classes.cell}>{job.reference}</td>
                     <td className={classes.cell}>
                       <Text size="sm" fw={600}>
@@ -132,13 +166,24 @@ export function RepairJobsPage({ jobs }: { jobs: RepairJobListItem[] }) {
                     </td>
                     <td className={classes.cell}>{job.technician}</td>
                     <td className={classes.cell}>{job.dateReceived}</td>
+                    <td className={classes.cell}>
+                      {job.archived ? (
+                        <IconFlag
+                          size={16}
+                          color="var(--mantine-color-red-6)"
+                          aria-label="Archived job"
+                        />
+                      ) : (
+                        '—'
+                      )}
+                    </td>
                   </tr>
                 ))
               ) : (
                 <tr>
-                  <td colSpan={7}>
+                  <td colSpan={8}>
                     <Text ta="center" c="dimmed" py="lg">
-                      {jobs.length === 0
+                      {jobRows.length === 0
                         ? 'No repair jobs found.'
                         : 'No repair jobs match your filters.'}
                     </Text>
@@ -149,6 +194,23 @@ export function RepairJobsPage({ jobs }: { jobs: RepairJobListItem[] }) {
           </Table>
         </div>
       </Card>
+
+      <Drawer
+        opened={selectedJob !== null}
+        onClose={() => setSelectedJob(null)}
+        title={selectedJob ? `Edit Repair Job ${selectedJob.reference}` : 'Edit Repair Job'}
+        position="right"
+        size="md"
+      >
+        {selectedJob && (
+          <NewRepairJobForm
+            key={selectedJob.reference}
+            job={selectedJob}
+            onClose={() => setSelectedJob(null)}
+            onUpdated={updateJob}
+          />
+        )}
+      </Drawer>
     </Stack>
   );
 }

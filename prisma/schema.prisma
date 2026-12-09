@@ -18,6 +18,15 @@ enum RepairJobStatus {
   @@map("repair_job_status")
 }
 
+enum RepairJobPriority {
+  Low
+  Medium
+  High
+  Urgent
+
+  @@map("repair_job_priority")
+}
+
 enum AppointmentStatus {
   Confirmed @map("Confirmed")
   DropOff   @map("Drop-off")
@@ -57,7 +66,7 @@ enum PaymentMethod {
 }
 
 model Customer {
-  id           BigInt   @id
+  id           BigInt   @id @default(autoincrement())
   firstName    String   @map("first_name") @db.VarChar(100)
   lastName     String   @map("last_name") @db.VarChar(100)
   email        String   @db.VarChar(255)
@@ -96,20 +105,23 @@ model Technician {
 }
 
 model RepairJob {
-  id           BigInt          @id @default(autoincrement())
-  reference    String          @unique @db.VarChar(30)
-  customerId   BigInt          @map("customer_id")
-  equipment    String          @db.VarChar(255)
-  issue        String
-  status       RepairJobStatus @default(AwaitingDiagnosis)
-  technicianId BigInt?         @map("technician_id")
-  dateReceived DateTime        @map("date_received") @db.Date
-  customer     Customer        @relation(fields: [customerId], references: [id], onDelete: Restrict)
-  technician   Technician?     @relation(fields: [technicianId], references: [id], onDelete: SetNull)
-  createdAt    DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt    DateTime        @updatedAt @map("updated_at") @db.Timestamptz(6)
-  quotes       Quote[]
-  invoices     Invoice[]
+  id                 BigInt            @id @default(autoincrement())
+  reference          String            @unique @db.VarChar(30)
+  customerId         BigInt            @map("customer_id")
+  equipment          String            @db.VarChar(255)
+  issue              String
+  status             RepairJobStatus   @default(AwaitingDiagnosis)
+  priority           RepairJobPriority @default(Medium)
+  estimatedCostPence Int               @default(0) @map("estimated_cost_pence")
+  archived           Boolean           @default(false)
+  technicianId       BigInt?           @map("technician_id")
+  dateReceived       DateTime          @map("date_received") @db.Date
+  customer           Customer          @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  technician         Technician?       @relation(fields: [technicianId], references: [id], onDelete: SetNull)
+  createdAt          DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime          @updatedAt @map("updated_at") @db.Timestamptz(6)
+  quotes             Quote[]
+  invoices           Invoice[]
 
   @@index([customerId, dateReceived])
   @@index([technicianId, status])
